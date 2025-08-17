@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crypto Payment</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      background: #0d0d0d; 
+      color: #fff; 
+      text-align: center; 
+      padding: 40px; 
+    }
+    .box {
+      background: #111; 
+      border: 2px solid #0f0; 
+      border-radius: 8px; 
+      padding: 20px; 
+      margin: 20px auto; 
+      max-width: 400px;
+    }
+    button {
+      margin-top: 10px; 
+      padding: 8px 16px; 
+      background: #0f0; 
+      border: none; 
+      border-radius: 5px; 
+      cursor: pointer; 
+    }
+    .copy-btn { background: #007bff; color: white; margin-left: 10px; }
+    .timer { margin-top: 10px; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <h1>Pay with Crypto</h1>
+  <p>Please select your preferred network below. You have 30 minutes to complete the payment.</p>
+
+  <!-- TRC20 Box -->
+  <div class="box">
+    <h2>USDT (TRC20)</h2>
+    <p><strong>Wallet:</strong><br> 
+      <span id="TRC20-addr">TYFtZovcVeJEbcxV4SjYtN8NRy4xQwjArX</span>
+      <button class="copy-btn" onclick="copyAddress('TRC20-addr')">Copy</button>
+    </p>
+    <button onclick="startTimer('TRC20')">Start Payment Timer</button>
+    <div id="timer-TRC20" class="timer"></div>
+  </div>
+
+  <!-- BEP20 Box -->
+  <div class="box">
+    <h2>USDT (BEP20)</h2>
+    <p><strong>Wallet:</strong><br> 
+      <span id="BEP20-addr">0xd8184e12bfe8273c628b52cee4c2e491cdc24947</span>
+      <button class="copy-btn" onclick="copyAddress('BEP20-addr')">Copy</button>
+    </p>
+    <button onclick="startTimer('BEP20')">Start Payment Timer</button>
+    <div id="timer-BEP20" class="timer"></div>
+  </div>
+
+  <!-- Litecoin Box -->
+  <div class="box">
+    <h2>Litecoin (LTC)</h2>
+    <p><strong>Wallet:</strong><br> 
+      <span id="LTC-addr">LRRx9Py3TU7oZLjPMn94YgPY1KCZJsKU6x</span>
+      <button class="copy-btn" onclick="copyAddress('LTC-addr')">Copy</button>
+    </p>
+    <button onclick="startTimer('LTC')">Start Payment Timer</button>
+    <div id="timer-LTC" class="timer"></div>
+  </div>
+
+<script>
+function startTimer(type) {
+  const duration = 30; // 30 minutes
+  let endTime = new Date().getTime() + duration * 60000;
+  let timerDiv = document.getElementById("timer-" + type);
+
+  let timer = setInterval(() => {
+    let now = new Date().getTime();
+    let remaining = endTime - now;
+    if (remaining <= 0) {
+      clearInterval(timer);
+      timerDiv.innerText = "⏳ Time expired!";
+    } else {
+      let minutes = Math.floor((remaining / 1000 / 60) % 60);
+      let seconds = Math.floor((remaining / 1000) % 60);
+      timerDiv.innerText = `⏳ Time left: ${minutes}m ${seconds}s`;
+    }
+  }, 1000);
+}
+
+function copyAddress(id) {
+  let addr = document.getElementById(id).innerText;
+  navigator.clipboard.writeText(addr).then(() => {
+    alert("Address copied: " + addr);
+  });
+}
+</script>
+
+</body>
+</html>
